@@ -1,0 +1,42 @@
+<div class="container-fluid px-1 px-md-5 px-lg-1 px-xl-5 py-5 mx-auto">
+
+    <div class="card card0 border-0">
+        <div class="row d-flex">
+            <div class="col-lg-6">
+                <div class="card1 pb-5">
+                    <div class="row">
+                        <img src="assets/img/logo.png" class="logo">
+                    </div>
+                    <div class="row px-3 justify-content-center mt-4 mb-5 border-line">
+                        <img src="assets/img/ecommerce5.png" class="image">
+                    </div>
+                </div>
+            </div>
+
+            <div class="formGroup col-lg-6">
+                <div class="pt-5 p-5 text-center">
+                    <h3>Thank You for Registering</h3>
+                    <div class="formGroup" *ngIf="">
+                        <p class="text-center">We have sent a confirmation email to <strong></strong>.</p>
+                        <p class="text-center">Please check your email and click on the link to verfiy your email address.</p>
+                    </div>
+                </div>
+               
+                <div class="formGroup row px-5 mt-3">
+                    <input 
+                        type="button" 
+                        class="btn btn-blue " 
+                        value="Verificar"
+                        (click)="CheckEmail()">
+                    
+                        <div class="col col align-self-center">
+                            <small class="font-weight-bold px-0 text-danger"> 
+                                <a routerLink="/login">Go Back</a></small>
+                        </div>
+                </div>  
+                
+            </div>
+        </div>
+    </div>
+</div>
+

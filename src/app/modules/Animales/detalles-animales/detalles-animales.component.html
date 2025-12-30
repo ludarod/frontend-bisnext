@@ -1,0 +1,65 @@
+
+  <div class="card mt-4" style="max-width: 800px;" *ngFor="let item of listadoAnimales">
+    <div class="row g-0">
+      <div class="col-md-4 mt-4">
+        <img src="/assets/img/IEG.png" class="img-fluid " alt="..." >
+      </div>
+      <div class="col-md-8 px-2">
+        <div class="card-body">
+          <h5 class="card-title text-muted">Tag ID: {{item}}</h5>
+          <div class="row ">
+            <div class="col">
+              <h6 class="card-text ">REGISTRO</h6>
+              <div class="card-text">{{item}}</div>
+            </div>
+            <div class="col">
+              <h6 class="card-text">FOLIO</h6>
+              <p class="card-text">{{item}}</p>
+            </div>
+            <div class="col">
+              <h6 class="card-text">F. DE NACIMIENTO</h6>
+              <p class="card-text">{{item}}</p>
+            </div>
+          </div>
+          <div class="row mt-2 mb-2">
+            <div class="col">
+              <h6 class="card-text">CATEGORIA</h6>
+              <p class="card-text">{{item}}</p>
+            </div>
+            <div class="col">
+              <h6 class="card-text">RAZA</h6>
+              <p class="card-text">{{item}}</p>
+            </div>
+            <div class="col">
+              <h6 class="card-text">COLOR</h6>
+              <p class="card-text">{{item}}</p>
+            </div>
+          </div>
+          <div class="row mt-2 mb-2">
+            <div class="col">
+              <h6 class="card-text">Hierro M.</h6>
+              <p class="card-text">{{item}}</p>
+            </div>
+            <div class="col">
+              <h6 class="card-text">Hierro P.</h6>
+              <p class="card-text">{{item}}</p>
+            </div>
+            <div class="col">
+              <h6 class="card-text">Precilla Izq.</h6>
+              <p class="card-text">{{item}}</p>
+            </div>
+            <div class="col">
+              <h6 class="card-text">Precilla Der.</h6>
+              <p class="card-text">{{item}}</p>
+            </div>
+          </div>
+          <p class="card-text" style="text-align: end;">
+            <small class="tagButton">Configurar etiqueta RFID</small>
+            <i class="bi bi-pencil-square h4 px-1 colorDefault" [routerLink]="['/animales/editar-animales/',1,1]"></i>
+            <i (click)="eliminarAnimales(5)" class="bi bi-trash3 h4 px- colorDefault"></i>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+

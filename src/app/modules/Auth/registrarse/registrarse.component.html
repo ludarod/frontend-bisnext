@@ -1,0 +1,58 @@
+<div class="container-fluid px-1 px-md-5 px-lg-1 px-xl-5 py-5 mx-auto">
+
+    <div class="card card0 border-0">
+        <div class="row d-flex">
+            <div class="col-lg-6">
+                <div class="card1 pb-4">
+                    <div class="row px-3 justify-content-center mt-4 border-line">
+                        <div class="textBar">
+                            <h1>REGISTRO EN EL SISTEMA</h1>
+                        </div>
+                        <img src="assets/img/register_user.png" class="image">
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="formGroup row px-5 pt-5">
+                    <div class="col">
+                        <label class="mb-2 px-0"><h6 class="mb-0 text-sm">Nombre</h6></label>
+                        <input class="formControl mb-4" type="text" name="name" placeholder="Entrar el nombre" #Name required>   
+                    </div>
+                    <div class="col">
+                        <label class="mb-2 px-0"><h6 class="mb-0 text-sm">Apellidos</h6></label>
+                    <input class="formControl fomb-4" type="text" name="surename" placeholder="apellidos" #sureName>
+                    </div>
+                </div>
+                <div class="formGroup row px-5">
+                    <div class="col">
+                        <label class="mb-2 px-0"><h6 class="mb-0 text-sm">Usuario</h6></label>
+                        <input class="formControl mb-4" type="text" name="username" placeholder="usuario para mostrar" #userDisplay required>   
+                    </div>
+                    <div class="col">
+                        <label class="mb-2 px-0"><h6 class="mb-0 text-sm">Teléfono</h6></label>
+                        <input class=" formControl mb-4" type="text" name="phoneNumber" placeholder="(+53-######)" #phoneNumber required>
+                    </div>
+                </div>
+                <div class="formGroup row px-5">
+                    <div class="col">
+                        <label class="mb-2 px-0"><h6 class="mb-0 text-sm">Correo electrónico</h6></label>
+                        <input class=" formControl mb-4" type="email" name="email" placeholder="xxx@xx.xxx" #email required>
+                    </div>
+
+                    <div class="col">
+                        <label class="mb-1 px-0"><h6 class="mb-0 text-sm">Contraseña</h6></label>
+                        <input class = "formControl" type="password" name="password" placeholder="Enter password" #password required>
+                    </div>
+                </div>
+                
+                <div class="formGroup row px-5 mt-3">
+                    <input 
+                        type="button" 
+                        class="btn btn-blue m-3" 
+                        value="Registrarse"
+                        (click)="Register()">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+<app-spinner></app-spinner>
+<nav class="navbar navbar-expand-lg bg-blue">
+    <div class="container-fluid">
+      <a class="navbar-brand" style="color:#6F1D1B;" href="#"><i class="bi bi-house-fill px-2"></i>MINISTERIO DE LA AGRICULTURA</a>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto">
+          <li *ngIf="Session" class="nav-item">
+            <a class="nav-link" routerLink="ganaderos/ganaderos">Ganaderos</a>
+          </li>
+          <li *ngIf="Session" class="nav-item">
+            <a class="nav-link" routerLink="animales/animales">Animales</a>
+          </li>
+        </ul>
+      </div>
+      <span style="color:#555152;" *ngIf="Session">
+        Bienvenido(a), {{userName}}
+        <button class="btn btn-logout bi-box-arrow-right" type="submit" (click)="Logout()"></button>
+      </span>
+    </div>
+  </nav>
+<router-outlet></router-outlet>
+
+

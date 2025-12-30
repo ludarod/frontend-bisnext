@@ -1,0 +1,22 @@
+.bg-blue {
+    color: #fff;
+    background-color: #DDE5B6;
+}
+
+footer{
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+}
+
+.btn-logout {
+  background-color:#6F1D1B;
+  width: 40px;
+  color: white;
+  border-radius: 20px;
+}
+
+
+
+
+

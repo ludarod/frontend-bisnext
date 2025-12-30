@@ -1,0 +1,59 @@
+<div class="container-fluid px-1 px-md-5 px-lg-1 px-xl-5 py-5 mx-auto">
+
+    <div class="card card0 border-0">
+        <div class="row d-flex">
+            <div class="col-lg-6">
+                <div class="card1 pb-5">
+                    <div class="row">
+
+                    </div>
+                    <div class="row px-3 justify-content-center mt-4 mb-5 border-line">
+                        <div class="textBar">
+                            <h1>REGISTRO ELECTRONICO DEL GANADO</h1>
+                        </div>
+                        <img src="assets/img/IEG.png" class="image">
+                    </div>
+                </div>
+            </div>
+            <form class="formGroup col-lg-6" [formGroup]="form" (ngSubmit)="onClickLogin(userName.value, userPassword.value)">
+                <div class="formGroup row px-5 pt-5">
+                    <label class="mb-0 px-0" ><h6 class="mb-0 text-sm">Username</h6>
+                      <input formControlName="email" class="formControl mb-0" type="text" name="email" placeholder="user/email address" #userName required>
+                    </label>
+                    <div class="mb-4">
+                      <label *ngIf="GetForm['email'].errors &&(GetForm['email'].dirty || GetForm['email'].touched)" style="color: brown; font: 0.8em sans-serif;"> Por favor, inserte un correo valido </label>
+                    </div>
+                </div>
+                <div class="formGroup row px-5">
+                    <label class="mb-1 px-0" mb-0><h6 class="mb-0 text-sm">Password</h6>
+                      <input formControlName="password" class="formControl mb-0 " type="password" name="password" placeholder="Enter password" #userPassword required>
+                    </label>
+                    <div class="mb-3 mt-0 pt-0">
+                      <label *ngIf="GetForm['password'].errors &&(GetForm['password'].dirty || GetForm['password'].touched)" style="color: brown; font:0.8em sans-serif;">
+                        Por favor, inserte una contraseña valida
+                      </label>
+                    </div>
+                </div>
+
+                <div class="d-flex px-5">
+                    <span><input id="chk1" type="checkbox" name="chk" class="px-0"></span>
+                    <span><label class="px-0 ml-1" for="chk1">Recordar</label></span>
+                    <div class="ms-auto px-0">
+                        <a routerLink="./recuperar" class="px-0">Forgot Password?</a>
+                    </div>
+                </div>
+
+                <div class="formGroup row px-5 mt-3">
+                    <button type="submit" class="btn btn-blue" >Login</button>
+                </div>
+
+                <div class="row px-5 mt-3">
+                    <small class="font-weight-bold px-0">Don't have an account? <a class="text-danger " routerLink="./registrarse">Register</a></small>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+

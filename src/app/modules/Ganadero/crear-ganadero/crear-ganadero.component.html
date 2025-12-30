@@ -1,0 +1,152 @@
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2 ">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="texTitle float-right">{{titulo}}</h3>
+                    <div class="mt-4">
+                      <span style="color: brown;"><h6>DATOS PERSONALES DEL GANADERO</h6></span>
+                      <hr class="mt-0">
+                    </div>
+                    <form class="mt-4" [formGroup]="crearGanadero" (ngSubmit)="clicEditarCrear()">
+                        <div class="row">
+                            <div class="col">
+                                <div class="input-group">
+                                  <i class="bi bi-person input-group-text" id="icon-name"></i>
+                                  <input type="text" class="form-control" formControlName="nombre" placeholder="Nombre" aria-label="Nombre" aria-describedby="icon-name">
+                                </div>
+                                <span>
+                                  <label *ngIf="GetForm['nombre'].errors &&(GetForm['nombre'].dirty || GetForm['nombre'].touched)" style="color: brown; font:0.8em sans-serif;">
+                                    Por favor, inserte un nombre valido
+                                  </label>
+                                </span>
+                            </div>
+                            <div class="col">
+                                <div class="input-group">
+                                    <i class="bi bi-person input-group-text" id="icon-name"></i>
+                                    <input type="text" class="form-control" formControlName="apellidos" placeholder="Username" aria-label="Username" aria-describedby="icon-name">
+                                </div>
+                                <span>
+                                  <label *ngIf="GetForm['apellidos'].errors &&(GetForm['apellidos'].dirty || GetForm['apellidos'].touched)" style="color: brown; font:0.8em sans-serif;">
+                                    Por favor, inserte sus apellidos valida
+                                  </label>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col">
+                                <div class="input-group">
+                                    <i class="bi bi-person-vcard input-group-text" id="icon-ci"></i>
+                                    <input type="text" class="form-control" formControlName="identificacion"  placeholder="Carnet de Identidad" aria-label="CI" aria-describedby="icon-ci">
+                                </div>
+                                <span>
+                                  <label *ngIf="GetForm['identificacion'].errors &&(GetForm['identificacion'].dirty || GetForm['identificacion'].touched)" style="color: brown; font:0.8em sans-serif;">
+                                    Por favor, inserte una identificacion valida
+                                  </label>
+                                </span>
+                            </div>
+                            <div class="col">
+                                <div class="input-group">
+                                    <i class="bi bi-telephone input-group-text" id="icon-phone"></i>
+                                    <input type="text" class="form-control" formControlName="telefono" placeholder="Teléfono" aria-label="Teléfono" aria-describedby="icon-phone">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col">
+                                <div class="input-group">
+                                    <i class="bi bi-geo-alt input-group-text" id="icon-geo"></i>
+                                    <input type="text" class="form-control" formControlName="direccion" placeholder="Calle" aria-label="calle" aria-describedby="icon-geo">
+                                 </div>
+                                 <span>
+                                  <label class="d-flex" *ngIf="GetForm['direccion'].errors &&(GetForm['direccion'].dirty || GetForm['direccion'].touched)" style="color: brown; font:0.8em sans-serif;">
+                                    Por favor, inserte una direccion valida
+                                  </label>
+                                 </span>
+                            </div>
+                            <div class="col">
+                                <div class="input-group">
+                                    <select  class="form-select" (change)="cargarRegistros()">
+                                        <option selected [ngValue]="null">Seleccione Municipio</option>
+                                        <option *ngFor="let v of allMunicipios">{{v}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="input-group">
+                                    <select #provincia class="form-select" (change)="cargarMunicipios(provincia.value)" aria-label="Provincias">
+                                        <option selected [ngValue]="null">Seleccione Provincia</option>
+                                        <option *ngFor="let v of allProvincias">{{v.nombre}}</option>
+                                      </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                          <span style="color: brown;"><h6>DATOS DEL REGISTRO</h6></span>
+                          <hr class="mt-0">
+                          <div class="row mt-4">
+                            <div class="col">
+                              <div class="input-group">
+                                <i class="bi bi-geo-alt input-group-text" id="icon-geo"></i>
+                                <input type="datetime" class="form-control" [disabled]="true" placeholder="Fecha inscripcion" aria-label="fecha" aria-describedby="icon-geo">
+                              </div>
+                            </div>
+                            <div class="col">
+                              <div class="input-group">
+                                <i class="bi bi-geo-alt input-group-text" id="icon-geo"></i>
+                                <input type="text" class="form-control" formControlName="folio" placeholder="folio Ej: A-024" aria-label="folio" aria-describedby="icon-geo">
+                              </div>
+                              <span>
+                                <label *ngIf="GetForm['folio'].errors &&(GetForm['folio'].dirty || GetForm['folio'].touched)" style="color: brown; font:0.8em sans-serif;">
+                                  Por favor, inserte un folio valida
+                                </label>
+                              </span>
+                            </div>
+                            <div class="col">
+                              <div class="input-group">
+                                <i class="bi bi-geo-alt input-group-text" id="icon-geo"></i>
+                                <input type="text" class="form-control" formControlName="area" placeholder="Area Ej:12.3" aria-label="area" aria-describedby="icon-geo">
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row mt-4">
+                            <div class="col">
+                              <div class="input-group">
+                                  <select #registro formControlName="registro" class="form-select form-control" aria-label="registro">
+                                      <option selected [ngValue]="null">Seleccione Registro</option>
+                                      <option *ngFor="let v of allRegistros">{{v.nombre}}</option>
+                                  </select>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row mt-4">
+                            <div class="col">
+                              <div class="input-group">
+                                <i class="bi bi-geo-alt input-group-text" id="icon-geo"></i>
+                                <input type="text" class="form-control" formControlName="entidad" placeholder="Entidad" aria-label="entidad" aria-describedby="icon-geo">
+                              </div>
+                            </div>
+                            <div class="col">
+                              <div class="input-group">
+                                <i class="bi bi-geo-alt input-group-text" id="icon-geo"></i>
+                                <input type="text" class="form-control" formControlName="consejoPopula" placeholder="Consejo Popular" aria-label="cp" aria-describedby="icon-geo">
+                              </div>
+                            </div>
+                            <div class="col">
+                              <div class="input-group">
+                                <i class="bi bi-geo-alt input-group-text" id="icon-geo"></i>
+                                <input type="text" class="form-control" formControlName="certificado" placeholder="Certificado Ej: 123" aria-label="certificado" aria-describedby="icon-geo">
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <button class="btn btn-danger" routerLink="/ganaderos/ganaderos">Cancelar</button>
+                            <button type="submit" [disabled]= "!crearGanadero.valid" class="btn btn-default">{{buttonLabel}}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

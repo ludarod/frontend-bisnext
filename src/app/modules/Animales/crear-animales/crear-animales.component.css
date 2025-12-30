@@ -1,0 +1,12 @@
+.btn-default {
+    background-color:#6F1D1B;
+    width: 100px;
+    color: #fff;
+    border-radius: 8px;
+    margin-left: 4px;
+}
+
+.texTitle{
+    color:#6F1D1B;
+    text-align: center;
+}
